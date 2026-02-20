@@ -3,6 +3,7 @@ from .base import VideoProvider, VideoRequest, VideoResponse, ProviderFeatures
 from .sora import SoraProvider
 from .runway import RunwayProvider
 from .kling import KlingProvider
+from .modelslab import ModelsLabProvider, ModelsLabImageProvider
 
 
 # Provider registry
@@ -10,6 +11,7 @@ PROVIDERS = {
     "openai": SoraProvider,
     "runway": RunwayProvider,
     "kling": KlingProvider,
+    "modelslab": ModelsLabProvider,
 }
 
 # Model to provider mapping
@@ -20,6 +22,9 @@ MODEL_PROVIDER_MAP = {
     "runway-gen4": "runway",
     "kling-1.5": "kling",
     "kling-1.0": "kling",
+    "flux": "modelslab",
+    "stable-diffusion": "modelslab",
+    "kling-video": "modelslab",
 }
 
 
@@ -44,6 +49,8 @@ __all__ = [
     "SoraProvider",
     "RunwayProvider",
     "KlingProvider",
+    "ModelsLabProvider",
+    "ModelsLabImageProvider",
     "PROVIDERS",
     "MODEL_PROVIDER_MAP",
     "get_provider_for_model",
